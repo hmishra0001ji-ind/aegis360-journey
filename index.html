@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis-360 Journey — Problem to Proof</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#141d34;--line:#273252;--text:#edf2ff;--muted:#9aa8c7;--blue:#4f8cff;--violet:#8b5cf6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 0% -10%,#1b2a5c 0%,transparent 60%),radial-gradient(800px 400px at 100% 0%,#3a1d5e 0%,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+    .hero{padding:28px 0 10px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid #31406a;background:rgba(255,255,255,.03);color:#cdd9ff;font-size:13px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+    h1{font-size:48px;line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
+    h1 span{background:linear-gradient(90deg,#7fb0ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:18px;max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:20px}
+    .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .v{font-size:30px;font-weight:800;margin-top:8px}
+    .s{color:var(--muted);font-size:13px;margin-top:6px}
+    h2{font-size:28px;margin:34px 0 14px} h3{margin:0 0 8px;font-size:18px}
+    p{margin:0 0 12px} .muted{color:var(--muted)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    ul{margin:10px 0 0 18px;padding:0} li{margin:8px 0;color:#dbe6ff}
+    .pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
+    .pass{background:rgba(34,197,94,.14);color:#86efac}.fail{background:rgba(239,68,68,.14);color:#fca5a5}.unk{background:rgba(245,158,11,.14);color:#fcd34d}.info{background:rgba(79,140,255,.14);color:#bfd4ff}
+    .timeline{display:grid;gap:14px}
+    .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+    .num{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:800}
+    table{width:100%;border-collapse:collapse} th,td{padding:11px 8px;border-bottom:1px solid #223055;text-align:left;font-size:14px;vertical-align:top}
+    th{color:var(--muted);font-weight:600}
+    .footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    code{background:#0f1730;padding:2px 6px;border-radius:6px;border:1px solid #223055}
+    a{color:#9fc0ff}
+    @media (max-width:900px){.grid,.two,.three{grid-template-columns:1fr} h1{font-size:38px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Aegis-360 Journey • Problem Discovery → Solution → Proof</div>
+      <h1>From real security gaps<br><span>to evidence-based verification.</span></h1>
+      <p class="lead">This page shows how we identified real-world web/SaaS security loopholes, defined the solution, built Aegis-360, tested it, and honestly reported what is solved vs pending.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card"><div class="k">Problems identified</div><div class="v">120</div><div class="s">16 categories, deduped</div></div>
+      <div class="card"><div class="k">Solution mapped</div><div class="v">120/120</div><div class="s">Prevent/Detect/Respond/Recover/Proof</div></div>
+      <div class="card"><div class="k">Verified PASS (demo)</div><div class="v" style="color:#86efac">16</div><div class="s">Local evidence-backed checks</div></div>
+      <div class="card"><div class="k">Pending real-target proof</div><div class="v" style="color:#fcd34d">104</div><div class="s">UNKNOWN = BLOCK (no fake pass)</div></div>
+    </section>
+
+    <h2>1. Problem statement</h2>
+    <div class="two">
+      <div class="card">
+        <h3>The real problem</h3>
+        <p class="muted">Modern web/SaaS products (Drive-like systems) can look secure but still have business-logic and access-control loopholes: IDOR/BOLA, broken workflows, race conditions, cache leaks, GraphQL auth gaps, parser/desync issues, weak lifecycle controls, etc.</p>
+        <ul>
+          <li>Scanners often give false confidence (or noisy false positives).</li>
+          <li>“No alert” is wrongly treated as “safe”.</li>
+          <li>Many issues need stateful, role-aware, evidence-based testing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What we set out to solve</h3>
+        <p class="muted">Build a system that can test real flows and only claim security when there is proof.</p>
+        <ul>
+          <li>Detect access/business-logic loopholes.</li>
+          <li>Collect evidence (request/response/status/log).</li>
+          <li>Give clear decision: <strong>PASS / FAIL / UNKNOWN</strong>.</li>
+          <li>Block release when proof is missing (<strong>UNKNOWN = BLOCK</strong>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Discovery (what we found)</h2>
+    <div class="card">
+      <p class="muted">We studied real methods, bug patterns, and documented failures, then deduped them into a practical list.</p>
+      <table>
+        <thead><tr><th>Output</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Categories</td><td>16 (Access/Auth, API, GraphQL, Workflow, Race, Cache, Parser/WAF, Supply chain, Config/Secrets, etc.)</td></tr>
+          <tr><td>Unique issues</td><td>120 (deduped final list)</td></tr>
+          <tr><td>Artifacts</td><td>Problem statement, solved landscape, gap/bug proofs, final deduped list, solution mapping, SDLC plan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Solution (Aegis-360)</h2>
+    <div class="three">
+      <div class="card"><h3>Evidence Gate</h3><p class="muted">Every check returns PASS/FAIL/UNKNOWN. Unknown means “not proven”, so it blocks.</p><p><span class="pill pass">PASS</span><span class="pill fail">FAIL</span><span class="pill unk">UNKNOWN</span></p></div>
+      <div class="card"><h3>Real checks</h3><p class="muted">Auth/BOLA, race/idempotency, cache headers, GraphQL auth/batching, deployed URL security checks, CI gate.</p></div>
+      <div class="card"><h3>Honest reporting</h3><p class="muted">Dashboard + JSON report + CI gate. No claim without evidence.</p></div>
+    </div>
+
+    <h2>4. How we built it (steps)</h2>
+    <div class="card timeline">
+      <div class="step"><div class="num">1</div><div><h3>Problem discovery</h3><p class="muted">Defined the real problem and collected proof for loopholes/scanner gaps.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Deduped 120 issues</h3><p class="muted">Merged overlapping reports into 16 categories / 120 unique issues.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Designed solution</h3><p class="muted">Mapped all 120 to Aegis-360 controls (prevent/detect/respond/recover/proof).</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Built MVP</h3><p class="muted">FastAPI + SQLModel/SQLite app with auth/RBAC, evidence gate, findings/evidence DB, dashboard.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Added real runners & CI</h3><p class="muted">BOLA/race/cache/GraphQL checks, deployed URL checks, JSON report, CI gate, GitHub Actions.</p></div></div>
+      <div class="step"><div class="num">6</div><div><h3>Tested & fixed</h3><p class="muted">Ran pytest/smoke/real checks, fixed runtime issues, improved deployed checks, redesigned UI.</p></div></div>
+    </div>
+
+    <h2>5. What we built (software)</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Login + RBAC + CSRF</td><td><span class="pill pass">Done</span></td><td>Admin login, session auth, role-based access, CSRF-protected forms.</td></tr>
+          <tr><td>Evidence Gate</td><td><span class="pill pass">Done</span></td><td>PASS/FAIL/UNKNOWN decision; UNKNOWN blocks.</td></tr>
+          <tr><td>Real local runners</td><td><span class="pill pass">Done</span></td><td>BOLA, race/idempotency, cache header, GraphQL auth/batching (with evidence).</td></tr>
+          <tr><td>Deployed URL checks</td><td><span class="pill pass">Done</span></td><td>Health/HTTPS/headers/auth endpoint/cache checks against a running URL.</td></tr>
+          <tr><td>CI gate + JSON report</td><td><span class="pill pass">Done</span></td><td><code>/ci/gate</code> and <code>/report.json</code> for evidence-based decisions.</td></tr>
+          <tr><td>Dashboard UI</td><td><span class="pill pass">Done</span></td><td>Creative premium UI for projects, checks, findings, users.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6. What we tested / fixed</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Verified results</h3>
+        <ul>
+          <li><span class="pill pass">PASS</span> Pytest: 9 passed (3 warnings).</li>
+          <li><span class="pill pass">PASS</span> Smoke: health/gate/BOLA/login/dashboard/report/CI gate.</li>
+          <li><span class="pill pass">PASS</span> 4 real local runners (BOLA, race, cache, GraphQL).</li>
+          <li><span class="pill info">INFO</span> Deployed sample test: <code>https://bitmesra.ac.in/bitpatna</code> produced PASS/UNKNOWN findings (real HTTP checks).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fixes made</h3>
+        <ul>
+          <li>Fixed runtime auth/hash issue (bcrypt backend) by using stable hashing.</li>
+          <li>Fixed DB init for script/TestClient context.</li>
+          <li>Added CSRF, admin UI, runners, CI gate, report, GitHub Actions.</li>
+          <li>Improved deployed checks (header parsing, 404 protected-path handling, remediation text).</li>
+          <li>Demonstrated FAIL → FIX → PASS loop on security-header/auth checks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>7. Honest status (120)</h2>
+    <div class="card">
+      <p><span class="pill pass">16 PASS</span> <span class="pill fail">0 FAIL</span> <span class="pill unk">104 UNKNOWN</span> <span class="pill info">120 TOTAL</span></p>
+      <p class="muted" style="margin-top:10px">This means 16 checks are verified with local demo evidence. The remaining 104 are not claimed as solved because real-target/connector evidence is still pending. This is intentional: <strong>UNKNOWN = BLOCK</strong>.</p>
+    </div>
+
+    <h2>8. How to test a real project (next)</h2>
+    <div class="card">
+      <p class="muted">Example target: <code>https://github.com/hmishra0001ji-ind/bit-unified-portal</code> (run locally or deploy it, then test the running URL).</p>
+      <ul>
+        <li>Run target app (e.g. <code>http://localhost:3000</code>).</li>
+        <li>In Aegis-360, create project and run “Deployed URL Checks”.</li>
+        <li>Review PASS/FAIL/UNKNOWN findings and JSON report.</li>
+        <li>Fix FAILs, retest, and convert UNKNOWNs by adding real target checks/evidence.</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <strong>Aegis-360</strong> — evidence-gated security verification. Built as MVP + journey proof. No silent pass.
+    </div>
+  </div>
+</body>
+</html>
