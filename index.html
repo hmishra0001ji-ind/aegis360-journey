@@ -4,27 +4,27 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aegis-360 Journey — Problem to Proof</title>
   <style>
-    :root{--bg:#fbfbfa;--surface:#ffffff;--surface2:#f6f7f8;--text:#1f1f1f;--muted:#5f6368;--line:#e6e7e9;--blue:#1a73e8;--green:#188038;--red:#d93025;--amber:#b06000;--purple:#7c5cff;--teal:#0f9d8a;}
-    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#f7f8ff 0%,#fbfbfa 28%,#fbfbfa 100%);color:var(--text);line-height:1.65}
+    :root{--bg:#fbfbfa;--surface:#ffffff;--surface2:#f6f7f8;--text:#1f1f1f;--muted:#5f6368;--line:#e6e7e9;--blue:#3C0753;--green:#188038;--red:#d93025;--amber:#910A67;--purple:#720455;--teal:#910A67;}
+    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#fbf5ff 0%,#fbfbfa 30%,#fbfbfa 100%);color:var(--text);line-height:1.65}
     .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 24px}
     .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#8ab4f8 45%,#c58af9);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(66,133,244,.22)}
+    .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#030637,#3C0753 35%,#720455 70%,#910A67);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(66,133,244,.22)}
     .brand h2{margin:0;font-size:20px;font-weight:600}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
     .topnote{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted);font-size:13px}
     .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:24px;align-items:stretch;margin:10px 0 10px}
     .heroCard{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:32px;padding:36px;box-shadow:0 10px 30px rgba(31,41,55,.04)}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3c4043;background:#f1f5ff;border:1px solid #e3e9fb;padding:8px 12px;border-radius:999px}
-    .spark{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#a142f4)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3c4043;background:#fbf0f7;border:1px solid #ecd6e5;padding:8px 12px;border-radius:999px}
+    .spark{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#720455,#910A67)}
     h1{font-size:52px;line-height:1.08;margin:18px 0 16px;letter-spacing:-.03em;font-weight:600}
-    h1 .g{background:linear-gradient(90deg,#1a73e8,#7c5cff 55%,#0f9d8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1 .g{background:linear-gradient(90deg,#030637,#3C0753 35%,#720455 70%,#910A67);-webkit-background-clip:text;background-clip:text;color:transparent}
     .lead{font-size:18px;color:#444746;max-width:700px;margin:0}
     .heroSide{background:linear-gradient(180deg,#ffffff,#f7f8fb);border:1px solid var(--line);border-radius:32px;padding:28px}
     .heroSide h3{margin:0 0 10px;font-size:18px}
     .principle{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eceef1}
     .principle:last-child{border-bottom:0;padding-bottom:0}
     .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}
-    .ic.b{background:#e8f0fe;color:#1967d2}.ic.g{background:#e6f4ea;color:#188038}.ic.a{background:#fef7e0;color:#b06000}
+    .ic.b{background:#f7edf5;color:#720455}.ic.g{background:#e6f4ea;color:#188038}.ic.a{background:#fbf0f7;color:#910A67}
     .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 8px}
     .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(31,41,55,.03)}
     .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
@@ -37,11 +37,11 @@
     .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     ul{margin:10px 0 0 18px;padding:0} li{margin:8px 0;color:#3c4043}
     .pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;margin:0 6px 6px 0}
-    .pass{background:#e6f4ea;color:var(--green)} .fail{background:#fce8e6;color:var(--red)} .unk{background:#fef7e0;color:var(--amber)} .info{background:#e8f0fe;color:#1967d2}
+    .pass{background:#e6f4ea;color:var(--green)} .fail{background:#fce8e6;color:var(--red)} .unk{background:#fef7e0;color:var(--amber)} .info{background:#f7edf5;color:#720455}
     .timeline{display:grid;gap:0}
     .step{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #eceef1}
     .step:last-child{border-bottom:0;padding-bottom:0}
-    .num{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#e8f0fe,#f3e8fd);color:#5b5bd6;display:grid;place-items:center;font-weight:700;border:1px solid #e6e1f7}
+    .num{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#f7edf5,#f3e8f2);color:#720455;display:grid;place-items:center;font-weight:700;border:1px solid #ecd6e5}
     table{width:100%;border-collapse:collapse} th,td{padding:13px 8px;border-bottom:1px solid #eceef1;text-align:left;font-size:14px;vertical-align:top}
     th{color:var(--muted);font-weight:500}
     .footer{margin-top:36px;padding:20px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -54,7 +54,7 @@
   <div class="wrap">
     <div class="top">
       <div class="brand"><div class="logo">A</div><div><h2>Aegis-360</h2><p>Journey & proof</p></div></div>
-      <div class="topnote"><a href="how-to-use.html" style="color:#1a73e8;text-decoration:none;font-weight:600">How to Use</a> &nbsp;•&nbsp; Problem discovery → solution → build → proof</div>
+      <div class="topnote"><a href="how-to-use.html" style="color:#720455;text-decoration:none;font-weight:600">How to Use</a> &nbsp;•&nbsp; Problem discovery → solution → build → proof</div>
     </div>
 
     <section class="hero">
