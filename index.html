@@ -4,71 +4,98 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aegis-360 Journey — Problem to Proof</title>
   <style>
-    :root{--bg:#0b1020;--panel:#141d34;--line:#273252;--text:#edf2ff;--muted:#9aa8c7;--blue:#4f8cff;--violet:#8b5cf6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 0% -10%,#1b2a5c 0%,transparent 60%),radial-gradient(800px 400px at 100% 0%,#3a1d5e 0%,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
-    .hero{padding:28px 0 10px}
-    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid #31406a;background:rgba(255,255,255,.03);color:#cdd9ff;font-size:13px}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(34,197,94,.12)}
-    h1{font-size:48px;line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
-    h1 span{background:linear-gradient(90deg,#7fb0ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{color:var(--muted);font-size:18px;max-width:760px}
-    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:20px}
+    :root{--bg:#fbfbfa;--surface:#ffffff;--surface2:#f6f7f8;--text:#1f1f1f;--muted:#5f6368;--line:#e6e7e9;--blue:#1a73e8;--green:#188038;--red:#d93025;--amber:#b06000;--purple:#7c5cff;--teal:#0f9d8a;}
+    *{box-sizing:border-box} body{margin:0;font-family:Google Sans,Inter,ui-sans-serif,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#f7f8ff 0%,#fbfbfa 28%,#fbfbfa 100%);color:var(--text);line-height:1.65}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 24px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#8ab4f8 45%,#c58af9);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(66,133,244,.22)}
+    .brand h2{margin:0;font-size:20px;font-weight:600}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .topnote{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:24px;align-items:stretch;margin:10px 0 10px}
+    .heroCard{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:32px;padding:36px;box-shadow:0 10px 30px rgba(31,41,55,.04)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3c4043;background:#f1f5ff;border:1px solid #e3e9fb;padding:8px 12px;border-radius:999px}
+    .spark{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#a142f4)}
+    h1{font-size:52px;line-height:1.08;margin:18px 0 16px;letter-spacing:-.03em;font-weight:600}
+    h1 .g{background:linear-gradient(90deg,#1a73e8,#7c5cff 55%,#0f9d8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:#444746;max-width:700px;margin:0}
+    .heroSide{background:linear-gradient(180deg,#ffffff,#f7f8fb);border:1px solid var(--line);border-radius:32px;padding:28px}
+    .heroSide h3{margin:0 0 10px;font-size:18px}
+    .principle{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eceef1}
+    .principle:last-child{border-bottom:0;padding-bottom:0}
+    .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}
+    .ic.b{background:#e8f0fe;color:#1967d2}.ic.g{background:#e6f4ea;color:#188038}.ic.a{background:#fef7e0;color:#b06000}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 8px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 2px 10px rgba(31,41,55,.03)}
     .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-    .v{font-size:30px;font-weight:800;margin-top:8px}
+    .v{font-size:32px;font-weight:700;margin-top:8px;letter-spacing:-.02em}
     .s{color:var(--muted);font-size:13px;margin-top:6px}
-    h2{font-size:28px;margin:34px 0 14px} h3{margin:0 0 8px;font-size:18px}
+    h2{font-size:30px;margin:38px 0 14px;letter-spacing:-.02em;font-weight:600}
+    h3{margin:0 0 8px;font-size:18px;font-weight:600}
     p{margin:0 0 12px} .muted{color:var(--muted)}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    ul{margin:10px 0 0 18px;padding:0} li{margin:8px 0;color:#dbe6ff}
-    .pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
-    .pass{background:rgba(34,197,94,.14);color:#86efac}.fail{background:rgba(239,68,68,.14);color:#fca5a5}.unk{background:rgba(245,158,11,.14);color:#fcd34d}.info{background:rgba(79,140,255,.14);color:#bfd4ff}
-    .timeline{display:grid;gap:14px}
-    .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-    .num{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:800}
-    table{width:100%;border-collapse:collapse} th,td{padding:11px 8px;border-bottom:1px solid #223055;text-align:left;font-size:14px;vertical-align:top}
-    th{color:var(--muted);font-weight:600}
-    .footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-    code{background:#0f1730;padding:2px 6px;border-radius:6px;border:1px solid #223055}
-    a{color:#9fc0ff}
-    @media (max-width:900px){.grid,.two,.three{grid-template-columns:1fr} h1{font-size:38px}}
+    ul{margin:10px 0 0 18px;padding:0} li{margin:8px 0;color:#3c4043}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;margin:0 6px 6px 0}
+    .pass{background:#e6f4ea;color:var(--green)} .fail{background:#fce8e6;color:var(--red)} .unk{background:#fef7e0;color:var(--amber)} .info{background:#e8f0fe;color:#1967d2}
+    .timeline{display:grid;gap:0}
+    .step{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #eceef1}
+    .step:last-child{border-bottom:0;padding-bottom:0}
+    .num{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#e8f0fe,#f3e8fd);color:#5b5bd6;display:grid;place-items:center;font-weight:700;border:1px solid #e6e1f7}
+    table{width:100%;border-collapse:collapse} th,td{padding:13px 8px;border-bottom:1px solid #eceef1;text-align:left;font-size:14px;vertical-align:top}
+    th{color:var(--muted);font-weight:500}
+    .footer{margin-top:36px;padding:20px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    code{background:#f4f6f8;padding:2px 7px;border-radius:8px;border:1px solid #eceef1;font-size:.95em}
+    .soft{background:linear-gradient(180deg,#fff,#fbfbfd)}
+    @media (max-width:920px){.hero,.grid,.two,.three{grid-template-columns:1fr} h1{font-size:40px}.top{flex-direction:column;align-items:flex-start}}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">A</div><div><h2>Aegis-360</h2><p>Journey & proof</p></div></div>
+      <div class="topnote">Problem discovery → solution → build → proof</div>
+    </div>
+
     <section class="hero">
-      <div class="badge"><span class="dot"></span> Aegis-360 Journey • Problem Discovery → Solution → Proof</div>
-      <h1>From real security gaps<br><span>to evidence-based verification.</span></h1>
-      <p class="lead">This page shows how we identified real-world web/SaaS security loopholes, defined the solution, built Aegis-360, tested it, and honestly reported what is solved vs pending.</p>
+      <div class="heroCard">
+        <div class="eyebrow"><span class="spark"></span> Evidence-gated security verification</div>
+        <h1>From real security gaps<br>to <span class="g">provable confidence.</span></h1>
+        <p class="lead">We identified real web/SaaS loopholes, designed Aegis-360 to test them with evidence, built the MVP, and reported results honestly — no silent pass.</p>
+      </div>
+      <div class="heroSide">
+        <h3>Core principle</h3>
+        <div class="principle"><div class="ic b">✓</div><div><strong>PASS</strong><div class="muted" style="font-size:13px">Verified with evidence.</div></div></div>
+        <div class="principle"><div class="ic a">!</div><div><strong>UNKNOWN</strong><div class="muted" style="font-size:13px">Not proven yet — so it blocks.</div></div></div>
+        <div class="principle"><div class="ic g">⛨</div><div><strong>NO FAKE CONFIDENCE</strong><div class="muted" style="font-size:13px">Only proof-backed claims.</div></div></div>
+      </div>
     </section>
 
     <section class="grid">
       <div class="card"><div class="k">Problems identified</div><div class="v">120</div><div class="s">16 categories, deduped</div></div>
-      <div class="card"><div class="k">Solution mapped</div><div class="v">120/120</div><div class="s">Prevent/Detect/Respond/Recover/Proof</div></div>
-      <div class="card"><div class="k">Verified PASS (demo)</div><div class="v" style="color:#86efac">16</div><div class="s">Local evidence-backed checks</div></div>
-      <div class="card"><div class="k">Pending real-target proof</div><div class="v" style="color:#fcd34d">104</div><div class="s">UNKNOWN = BLOCK (no fake pass)</div></div>
+      <div class="card"><div class="k">Solution mapped</div><div class="v">120/120</div><div class="s">Prevent • Detect • Proof</div></div>
+      <div class="card"><div class="k">Verified PASS</div><div class="v" style="color:var(--green)">16</div><div class="s">Local evidence-backed checks</div></div>
+      <div class="card"><div class="k">Pending proof</div><div class="v" style="color:var(--amber)">104</div><div class="s">UNKNOWN = BLOCK</div></div>
     </section>
 
     <h2>1. Problem statement</h2>
     <div class="two">
-      <div class="card">
+      <div class="card soft">
         <h3>The real problem</h3>
-        <p class="muted">Modern web/SaaS products (Drive-like systems) can look secure but still have business-logic and access-control loopholes: IDOR/BOLA, broken workflows, race conditions, cache leaks, GraphQL auth gaps, parser/desync issues, weak lifecycle controls, etc.</p>
+        <p class="muted">Modern web/SaaS products (Drive-like systems) can appear secure but still have business-logic and access-control loopholes: IDOR/BOLA, broken workflows, race conditions, cache leaks, GraphQL auth gaps, parser/desync issues, and weak lifecycle controls.</p>
         <ul>
-          <li>Scanners often give false confidence (or noisy false positives).</li>
-          <li>“No alert” is wrongly treated as “safe”.</li>
-          <li>Many issues need stateful, role-aware, evidence-based testing.</li>
+          <li>Scanners often miss real issues or create noise.</li>
+          <li>“No alert” gets mistaken for “safe”.</li>
+          <li>Many bugs need stateful, role-aware, evidence-based testing.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card soft">
         <h3>What we set out to solve</h3>
-        <p class="muted">Build a system that can test real flows and only claim security when there is proof.</p>
+        <p class="muted">Build a system that tests real flows and only claims security when there is proof.</p>
         <ul>
           <li>Detect access/business-logic loopholes.</li>
           <li>Collect evidence (request/response/status/log).</li>
-          <li>Give clear decision: <strong>PASS / FAIL / UNKNOWN</strong>.</li>
+          <li>Decide clearly: <strong>PASS / FAIL / UNKNOWN</strong>.</li>
           <li>Block release when proof is missing (<strong>UNKNOWN = BLOCK</strong>).</li>
         </ul>
       </div>
@@ -80,8 +107,8 @@
       <table>
         <thead><tr><th>Output</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>Categories</td><td>16 (Access/Auth, API, GraphQL, Workflow, Race, Cache, Parser/WAF, Supply chain, Config/Secrets, etc.)</td></tr>
-          <tr><td>Unique issues</td><td>120 (deduped final list)</td></tr>
+          <tr><td>Categories</td><td>16 (Access/Auth, API, GraphQL, Workflow, Race, Cache, Parser/WAF, Supply chain, Config/Secrets, Runtime, etc.)</td></tr>
+          <tr><td>Unique issues</td><td>120 (final deduped list)</td></tr>
           <tr><td>Artifacts</td><td>Problem statement, solved landscape, gap/bug proofs, final deduped list, solution mapping, SDLC plan</td></tr>
         </tbody>
       </table>
@@ -89,19 +116,21 @@
 
     <h2>3. Solution (Aegis-360)</h2>
     <div class="three">
-      <div class="card"><h3>Evidence Gate</h3><p class="muted">Every check returns PASS/FAIL/UNKNOWN. Unknown means “not proven”, so it blocks.</p><p><span class="pill pass">PASS</span><span class="pill fail">FAIL</span><span class="pill unk">UNKNOWN</span></p></div>
-      <div class="card"><h3>Real checks</h3><p class="muted">Auth/BOLA, race/idempotency, cache headers, GraphQL auth/batching, deployed URL security checks, CI gate.</p></div>
+      <div class="card"><h3>Evidence Gate</h3><p class="muted">Every check ends with a proof-backed decision. Unknown means not proven, so it blocks.</p><p><span class="pill pass">PASS</span><span class="pill fail">FAIL</span><span class="pill unk">UNKNOWN</span></p></div>
+      <div class="card"><h3>Real checks</h3><p class="muted">Auth/BOLA, race/idempotency, cache headers, GraphQL auth/batching, deployed URL checks, CI gate.</p></div>
       <div class="card"><h3>Honest reporting</h3><p class="muted">Dashboard + JSON report + CI gate. No claim without evidence.</p></div>
     </div>
 
-    <h2>4. How we built it (steps)</h2>
-    <div class="card timeline">
-      <div class="step"><div class="num">1</div><div><h3>Problem discovery</h3><p class="muted">Defined the real problem and collected proof for loopholes/scanner gaps.</p></div></div>
-      <div class="step"><div class="num">2</div><div><h3>Deduped 120 issues</h3><p class="muted">Merged overlapping reports into 16 categories / 120 unique issues.</p></div></div>
-      <div class="step"><div class="num">3</div><div><h3>Designed solution</h3><p class="muted">Mapped all 120 to Aegis-360 controls (prevent/detect/respond/recover/proof).</p></div></div>
-      <div class="step"><div class="num">4</div><div><h3>Built MVP</h3><p class="muted">FastAPI + SQLModel/SQLite app with auth/RBAC, evidence gate, findings/evidence DB, dashboard.</p></div></div>
-      <div class="step"><div class="num">5</div><div><h3>Added real runners & CI</h3><p class="muted">BOLA/race/cache/GraphQL checks, deployed URL checks, JSON report, CI gate, GitHub Actions.</p></div></div>
-      <div class="step"><div class="num">6</div><div><h3>Tested & fixed</h3><p class="muted">Ran pytest/smoke/real checks, fixed runtime issues, improved deployed checks, redesigned UI.</p></div></div>
+    <h2>4. How we built it</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="step"><div class="num">1</div><div><h3>Problem discovery</h3><p class="muted">Defined the real problem and collected proof for loopholes/scanner gaps.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Deduped 120 issues</h3><p class="muted">Merged overlapping reports into 16 categories / 120 unique issues.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Designed the solution</h3><p class="muted">Mapped all 120 to Aegis-360 controls (prevent/detect/respond/recover/proof).</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Built the MVP</h3><p class="muted">FastAPI + SQLModel/SQLite app with auth/RBAC, evidence gate, findings/evidence DB, dashboard.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h3>Added runners & CI</h3><p class="muted">BOLA/race/cache/GraphQL checks, deployed URL checks, JSON report, CI gate, GitHub Actions.</p></div></div>
+        <div class="step"><div class="num">6</div><div><h3>Tested & fixed</h3><p class="muted">Ran pytest/smoke/real checks, fixed runtime issues, improved deployed checks, redesigned UI.</p></div></div>
+      </div>
     </div>
 
     <h2>5. What we built (software)</h2>
@@ -114,7 +143,7 @@
           <tr><td>Real local runners</td><td><span class="pill pass">Done</span></td><td>BOLA, race/idempotency, cache header, GraphQL auth/batching (with evidence).</td></tr>
           <tr><td>Deployed URL checks</td><td><span class="pill pass">Done</span></td><td>Health/HTTPS/headers/auth endpoint/cache checks against a running URL.</td></tr>
           <tr><td>CI gate + JSON report</td><td><span class="pill pass">Done</span></td><td><code>/ci/gate</code> and <code>/report.json</code> for evidence-based decisions.</td></tr>
-          <tr><td>Dashboard UI</td><td><span class="pill pass">Done</span></td><td>Creative premium UI for projects, checks, findings, users.</td></tr>
+          <tr><td>Dashboard UI</td><td><span class="pill pass">Done</span></td><td>Premium UI for projects, checks, findings, users.</td></tr>
         </tbody>
       </table>
     </div>
@@ -127,7 +156,7 @@
           <li><span class="pill pass">PASS</span> Pytest: 9 passed (3 warnings).</li>
           <li><span class="pill pass">PASS</span> Smoke: health/gate/BOLA/login/dashboard/report/CI gate.</li>
           <li><span class="pill pass">PASS</span> 4 real local runners (BOLA, race, cache, GraphQL).</li>
-          <li><span class="pill info">INFO</span> Deployed sample test: <code>https://bitmesra.ac.in/bitpatna</code> produced PASS/UNKNOWN findings (real HTTP checks).</li>
+          <li><span class="pill info">INFO</span> Deployed sample: <code>https://bitmesra.ac.in/bitpatna</code> produced real PASS/UNKNOWN findings.</li>
         </ul>
       </div>
       <div class="card">
@@ -145,22 +174,23 @@
     <h2>7. Honest status (120)</h2>
     <div class="card">
       <p><span class="pill pass">16 PASS</span> <span class="pill fail">0 FAIL</span> <span class="pill unk">104 UNKNOWN</span> <span class="pill info">120 TOTAL</span></p>
-      <p class="muted" style="margin-top:10px">This means 16 checks are verified with local demo evidence. The remaining 104 are not claimed as solved because real-target/connector evidence is still pending. This is intentional: <strong>UNKNOWN = BLOCK</strong>.</p>
+      <p class="muted" style="margin-top:10px">16 checks are verified with local demo evidence. The remaining 104 are not claimed as solved because real-target/connector evidence is still pending. This is intentional: <strong>UNKNOWN = BLOCK</strong>.</p>
     </div>
 
-    <h2>8. How to test a real project (next)</h2>
+    <h2>8. Next: test a real project</h2>
     <div class="card">
       <p class="muted">Example target: <code>https://github.com/hmishra0001ji-ind/bit-unified-portal</code> (run locally or deploy it, then test the running URL).</p>
       <ul>
         <li>Run target app (e.g. <code>http://localhost:3000</code>).</li>
         <li>In Aegis-360, create project and run “Deployed URL Checks”.</li>
         <li>Review PASS/FAIL/UNKNOWN findings and JSON report.</li>
-        <li>Fix FAILs, retest, and convert UNKNOWNs by adding real target checks/evidence.</li>
+        <li>Fix FAILs, retest, and convert UNKNOWNs with real target evidence.</li>
       </ul>
     </div>
 
     <div class="footer">
-      <strong>Aegis-360</strong> — evidence-gated security verification. Built as MVP + journey proof. No silent pass.
+      <div><strong>Aegis-360</strong> — evidence-gated security verification.</div>
+      <div>No silent pass • Unknown = Block</div>
     </div>
   </div>
 </body>
